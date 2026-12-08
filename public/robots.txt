@@ -1,0 +1,5 @@
+# Development placeholder: keep out of search results until company content is approved.
+User-agent: *
+Disallow: /
+
+# Add a Sitemap: URL for the approved production domain after generating its sitemap.
