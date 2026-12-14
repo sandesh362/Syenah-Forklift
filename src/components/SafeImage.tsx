@@ -26,7 +26,7 @@ export function SafeImage({ src, alt, className = '', loading = 'lazy', fetchPri
       src={src}
       alt={alt}
       loading={loading}
-      fetchPriority={fetchPriority}
+      {...(fetchPriority ? { fetchpriority: fetchPriority } : {})}
       onError={() => setFailed(true)}
     />
   );

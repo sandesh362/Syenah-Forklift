@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Boxes, ClipboardCheck, Factory, Truck, Warehouse } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { applications, productCategories, products, services } from '../data/catalog';
 import { usePageMeta } from '../lib/meta';
@@ -6,11 +6,10 @@ import { ButtonLink, Eyebrow, IllustrativeNotice, SectionHeading, TextLink } fro
 import { CategoryCard } from '../components/CategoryCard';
 import { ProductCard } from '../components/ProductCard';
 import { SafeImage } from '../components/SafeImage';
-
-const applicationIcons = [Warehouse, Factory, Truck, Boxes, ClipboardCheck];
+import { ApplicationIcon } from '../components/ApplicationIcon';
 
 export function HomePage() {
-  usePageMeta('Material Handling, Considered', 'Explore illustrative material-handling equipment and service categories. MaterialWorks is a replaceable development placeholder identity.', '/');
+  usePageMeta('Material Handling Equipment & Rental Services', 'Explore material-handling equipment, rental, service and application categories from Syenah Equipment and Rental Services.', '/');
   const featuredProducts = products.filter((product) => product.featured).slice(0, 3);
 
   return (
@@ -21,10 +20,10 @@ export function HomePage() {
         <div className="container home-hero-inner">
           <div className="home-hero-copy">
             <Eyebrow light>Equipment / service / systems</Eyebrow>
-            <h1>Move every load<br /><em>with more certainty.</em></h1>
+            <h1>Every material move<br /><em>starts with context.</em></h1>
             <p>A considered starting point for equipment, service and material-flow conversations. Tell us what your operation needs to move.</p>
             <div className="hero-actions"><ButtonLink to="/products">Explore products</ButtonLink><ButtonLink to="/request-a-quote" variant="outline-light">Request a quote</ButtonLink></div>
-            <div className="hero-trust-line"><span className="hero-trust-dot" />Working brand and sample content — company details to be confirmed</div>
+            <div className="hero-trust-line"><span className="hero-trust-dot" />Syenah Equipment and Rental Services · Sample technical data is illustrative</div>
           </div>
           <div className="hero-side-note"><span>01 — MATERIAL FLOW</span><span>From the first move<br />to the wider system.</span></div>
           <a className="hero-scroll-link" href="#equipment"><span>Scroll to explore</span><ArrowDownRight size={17} aria-hidden="true" /></a>
@@ -32,7 +31,7 @@ export function HomePage() {
       </section>
 
       <section className="home-intro-strip">
-        <div className="container home-intro-grid"><span className="section-overline">A working platform</span><p>Equipment discovery, operational support and project conversations—organized around the work to be done.</p><Link to="/about">About this placeholder<ArrowUpRight size={15} aria-hidden="true" /></Link></div>
+        <div className="container home-intro-grid"><span className="section-overline">Material handling</span><p>Equipment discovery, operational support and project conversations—organized around the work to be done.</p><Link to="/about">About Syenah<ArrowUpRight size={15} aria-hidden="true" /></Link></div>
       </section>
 
       <section id="equipment" className="category-section section-pad">
@@ -44,11 +43,10 @@ export function HomePage() {
 
       <section className="application-section section-pad section-light">
         <div className="container">
-          <SectionHeading eyebrow="Applications / illustrative" title="Every site moves differently." copy="These example environments are prompts for requirements discovery, not claims about customer experience or proven outcomes." action={{ label: 'Explore applications', to: '/industries' }} />
-          <div className="application-grid">{applications.map((application, index) => {
-            const Icon = applicationIcons[index] ?? Boxes;
-            return <article className="application-card" key={application.id}><span className="application-card-number">0{index + 1}</span><Icon size={22} strokeWidth={1.6} aria-hidden="true" /><h3>{application.title}</h3><p>{application.description}</p><Link to={`/industries#${application.id}`} aria-label={`Explore ${application.title}`}><ArrowUpRight size={16} aria-hidden="true" /></Link></article>;
-          })}</div>
+          <SectionHeading eyebrow="Industries / 08 application areas" title="Every operation moves differently." copy="Explore eight illustrative industry contexts, then connect the work environment to relevant equipment and service categories." action={{ label: 'Explore applications', to: '/industries' }} />
+          <div className="application-grid">{applications.map((application, index) => (
+            <article className="application-card" key={application.id}><span className="application-card-number">{String(index + 1).padStart(2, '0')}</span><ApplicationIcon applicationId={application.id} /><h3>{application.title}</h3><p>{application.description}</p><Link to={`/industries#${application.id}`} aria-label={`Explore ${application.title}`}><ArrowUpRight size={16} aria-hidden="true" /></Link></article>
+          ))}</div>
         </div>
       </section>
 
@@ -82,7 +80,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="home-quote-cta"><div className="container home-quote-inner"><div><Eyebrow light>Start with a requirement</Eyebrow><h2>What needs to move<br /><em>through your operation?</em></h2><p>Share the application, constraints and timing. A real enquiry channel must be connected before messages can be received.</p></div><ButtonLink to="/request-a-quote" variant="light">Discuss your requirements</ButtonLink></div><span className="cta-technical-stamp" aria-hidden="true">MW / MATERIAL FLOW / 2026</span></section>
+      <section className="home-quote-cta"><div className="container home-quote-inner"><div><Eyebrow light>Start with a requirement</Eyebrow><h2>What needs to move<br /><em>through your operation?</em></h2><p>Share the application, constraints and timing. When a verified company number is configured, the form opens a prefilled WhatsApp draft for you to review and send.</p></div><ButtonLink to="/request-a-quote" variant="light">Discuss your requirements</ButtonLink></div><span className="cta-technical-stamp" aria-hidden="true">SE / MATERIAL FLOW / SYENAH</span></section>
     </>
   );
 }

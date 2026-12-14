@@ -1,36 +1,34 @@
-# Syenah-Forklift — MaterialWorks development placeholder
+# Syenah Equipment and Rental Services — B2B catalogue
 
-A responsive B2B catalogue and enquiry website for material-handling equipment and services. **MaterialWorks is a replaceable working name, not a confirmed legal or trading name.** Product models, specifications, imagery, company information, policies and service descriptions are sample content and must be reviewed before publication.
+A responsive material-handling equipment and rental-services catalogue built with React, TypeScript and Vite. The site retains ten product categories and ten service categories, with eight illustrative industry applications.
 
 ## Run locally
 
 - Node.js 20 or newer
-- `npm install`
+- `npm ci`
 - `npm run dev`
 - `npm run typecheck`
 - `npm run build`
 - `npm run preview` to inspect the production build locally
 
-## Content and branding
+## Business content and contact configuration
 
-- `src/data/site.ts` — working brand, contact placeholders, theme tokens and SEO defaults.
-- `src/data/catalog.ts` — the ten product categories, ten services, sample product records and application profiles.
-- `public/images/products/` — replaceable, generated illustrative imagery (not manufacturer product photography).
-- Product records are marked `isIllustrative`; every shown technical sample value is expressly labelled as illustrative. Do not treat it as a verified specification.
-- Replace the working logo lockup, contact details, approved copy, photos, product data, and legal text before launch. No partnerships, customer claims, certifications, testimonials, awards, prices, stock status or warranty claims are included.
+- `src/data/site.ts` — supplied business name, address, GSTIN and email; add a verified company mobile in international format only when available.
+- `src/data/catalog.ts` — product taxonomy, service taxonomy, illustrative sample products and the eight application profiles.
+- `public/images/products/` — replaceable generated illustrations, not manufacturer photography.
+- Sample product models, specifications, images, service details and legal copy require business review; illustrative values are not verified engineering specifications.
+- No prices, availability, warranty, customer references, certifications, manufacturer partnerships or unverified company history are asserted.
 
-## Enquiry integration boundary
+## Enquiry handoff
 
-The contact and quote forms perform accessible client-side validation and call the typed adapter in `src/lib/enquiry.ts`. The adapter deliberately returns `not-configured` because this repository has no backend, database, email service or CRM credentials. In this state the interface explicitly tells the visitor that nothing was sent or stored. Before launch, connect the adapter to a server-side endpoint with server validation, rate limiting, spam controls, safe logging, and a privacy-reviewed retention policy. Never move that submission into browser storage and describe it as received.
+The forms validate entries in the browser and create a prefilled WhatsApp Click to Chat draft only when a valid company number is configured. The visitor must review the recipient and message and tap Send in WhatsApp. The website does not send or store form entries. With no verified mobile configured, the form reports that nothing was sent and directs visitors to the business email. Product and service information links remain inactive for WhatsApp until the same verified number is added; quote-form fallbacks remain available.
 
-## Sitemap and deployment notes
+## Sitemap and deployment
 
-The placeholder build is noindexed and `robots.txt` disallows crawling. After replacing and approving company content, set `siteConfig.seo.publicBaseUrl` and `siteConfig.seo.indexingAllowed` in `src/data/site.ts`, update the static `index.html` robots metadata and `public/robots.txt`, then set the actual public origin and generate the sitemap as part of the deployment pipeline:
+The development site is noindexed and `robots.txt` disallows crawling. After the business details, sample data, legal text and launch domain are approved, set `siteConfig.seo.publicBaseUrl` and `siteConfig.seo.indexingAllowed` in `src/data/site.ts`, update the static robots metadata and `public/robots.txt`, then generate the sitemap:
 
 ```sh
 SITE_URL=https://your-approved-domain.example npm run sitemap
 ```
 
-The generator refuses placeholder domains. Publish the generated `public/sitemap.xml` with the production build, and update `robots.txt` to reference it once a real public domain is approved. Do not publish this development project using the placeholder brand, sample product specifications, generated images, or starter legal pages as authoritative company information.
-
-The app is a Vite SPA and expects the host to serve `index.html` for application routes. Vite's dev/preview servers provide this fallback locally; configure an equivalent SPA fallback at the production host. No external map or third-party form integrations are configured.
+The generator refuses placeholder domains. This Vite single-page app requires the production host to serve `index.html` for application routes. No backend, map, CRM, email or third-party form integration is configured.

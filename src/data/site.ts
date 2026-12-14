@@ -1,23 +1,23 @@
 export const siteConfig = {
-  brandName: 'MaterialWorks', // Replaceable development placeholder — not a confirmed legal or trading name.
-  logoLabel: 'MW', // Temporary typographic logo placeholder; replace with approved artwork.
-  tagline: 'Material handling, considered.',
-  description:
-    'A working placeholder for a B2B material-handling equipment and services business. All company details require approval.',
+  brandName: 'Syenah Equipment and Rental Services',
+  logoLabel: 'SE',
+  tagline: 'Material handling equipment & rental services',
+  description: 'Material-handling equipment, rental and service enquiries for business operations.',
   contact: {
-    email: '', // Set only to an approved business inbox.
-    phone: '', // Set only to an approved business number.
-    address: '', // Set only to a verified business address.
-    serviceLocations: ['Service locations to be confirmed'],
+    email: 'syenahinfo@gmail.com',
+    mobileNumber: '', // Add the verified company mobile in international format before enabling tel/WhatsApp actions.
+    address: 'SR.No 144B/4, Flat No. 1, Ground Floor, Dande Building, Kalyani Garden, Near Kalyani School, Manjari BK, Haveli, Pune 412307, Maharashtra, India',
+    gstin: '27EBWPD0707E1ZQ',
+    serviceLocations: ['Service coverage locations to be confirmed'],
     businessHours: 'Business hours to be confirmed',
   },
   socialLinks: [] as Array<{ label: string; href: string }>,
   seo: {
-    defaultTitle: 'MaterialWorks — Material Handling, Considered',
+    defaultTitle: 'Syenah Equipment and Rental Services — Material Handling',
     defaultDescription:
-      'Explore an illustrative catalogue of material-handling equipment and service categories. Company details and technical data are placeholders pending approval.',
+      'Explore material-handling equipment and service categories from Syenah Equipment and Rental Services. Sample technical records remain illustrative pending verification.',
     publicBaseUrl: '', // Configure only after the production domain is approved.
-    indexingAllowed: false, // Enable only after placeholder content is replaced and launch is approved.
+    indexingAllowed: false, // Enable only after technical content, legal copy, and launch details are approved.
   },
   legalLinks: [
     { label: 'Privacy policy', href: '/privacy-policy' },

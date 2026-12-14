@@ -149,7 +149,7 @@ p { color: var(--muted); }
 .category-card-copy { padding: 13px 1px 0; }
 .category-card-copy h3 { margin: 0 0 5px; font-size: 1.02rem; letter-spacing: -.025em; }
 .category-card-copy p { margin: 0; color: #56636a; font-size: .76rem; line-height: 1.55; }
-.application-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #cfd2d0; border-left: 1px solid #cfd2d0; }
+.application-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #cfd2d0; border-left: 1px solid #cfd2d0; }
 .application-card { position: relative; min-height: 230px; padding: 23px 19px 28px; border-right: 1px solid #cfd2d0; border-bottom: 1px solid #cfd2d0; background: rgba(255,255,255,.14); transition: background .2s ease; }
 .application-card:hover { background: rgba(255,255,255,.7); }
 .application-card-number { display: block; margin-bottom: 28px; color: #67747a; font-family: var(--heading); font-size: .66rem; }
@@ -531,6 +531,8 @@ select.form-control { padding-right: 34px; }
 .form-status p { margin: 0; font-size: .72rem; line-height: 1.55; }
 .form-status-success { border-color: #a5c7b5; color: var(--green); background: #edf6f0; }
 .form-status-success p { color: #315f48; }
+.form-status-handoff { border-color: #c8d0d0; color: #41525a; background: #f0f2f0; }
+.form-status-handoff p { color: #41525a; }
 .form-status-error { border-color: #dfaeae; color: var(--red); background: #fcf0f0; }
 .form-status-error p { color: #8c3434; }
 .form-status-not-configured { border-color: #e2c696; color: #8a551d; background: #fbf4e9; }
@@ -579,20 +581,35 @@ select.form-control { padding-right: 34px; }
 .not-found-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 21px; margin-top: 23px; }
 .arrow-flip { transform: rotate(45deg); }
 .site-footer { color: #dce1e4; background: #10161c; }
-.footer-main { display: grid; grid-template-columns: 1.1fr .9fr 1fr .85fr; gap: 45px; padding-block: 57px 52px; }
+.footer-main { display: grid; grid-template-columns: 1fr .8fr 1.1fr; gap: 58px; padding-block: 57px 52px; }
 .footer-brand-lockup { min-width: 0; }
-.footer-brand-copy { max-width: 280px; margin: 18px 0; color: #99a5ad; font-size: .69rem; }
+.footer-brand-copy { max-width: 340px; margin: 18px 0; color: #99a5ad; font-size: .69rem; }
 .footer-cta-link { display: inline-flex; align-items: center; gap: 7px; color: #f5a24d; font-size: .72rem; font-weight: 700; }
-.footer-link-column h2 { margin: 4px 0 17px; color: #f0f2f3; font-family: var(--body); font-size: .69rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-.footer-link-column ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
-.footer-link-column li a, .footer-subnav a { color: #aab4bb; font-size: .65rem; line-height: 1.45; }
-.footer-link-column li a:hover, .footer-subnav a:hover { color: #f2a14d; }
-.footer-contact-column > a { display: inline-flex; align-items: center; gap: 5px; color: #f2a14d; font-size: .7rem; font-weight: 700; }
-.footer-contact-placeholder { display: flex; gap: 8px; align-items: flex-start; color: #9ca8af; font-size: .67rem; }
-.footer-contact-placeholder svg { color: #f2a14d; }
-.footer-subnav { display: grid; gap: 7px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line-dark); }
+.footer-navigation-column h2, .footer-contact-column h2 { margin: 4px 0 17px; color: #f0f2f3; font-family: var(--body); font-size: .69rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.footer-navigation-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 17px; }
+.footer-navigation-links a { color: #aab4bb; font-size: .68rem; line-height: 1.45; }
+.footer-navigation-links a:hover, .footer-contact-item a:hover { color: #f2a14d; }
+.footer-contact-item { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 11px; color: #b9c2c8; font-size: .68rem; line-height: 1.5; }
+.footer-contact-item > svg { margin-top: 2px; color: #f2a14d; }
+.footer-contact-item a { color: #dce1e4; overflow-wrap: anywhere; }
+.footer-whatsapp-link { display: inline-flex; width: fit-content; align-items: center; gap: 8px; margin-top: 5px; padding: 9px 12px; border: 1px solid rgba(242, 140, 40, .65); color: #ffc17c; font-size: .68rem; font-weight: 700; }
+.footer-whatsapp-link:hover { color: var(--deep); background: var(--orange); }
 .footer-bottom { border-top: 1px solid var(--line-dark); }
 .footer-bottom-inner { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 20px; color: #9aa7ae; font-size: .59rem; }
+.company-details-card { margin-top: 26px; padding: 20px; border: 1px solid var(--line); background: #fbfaf7; }
+.company-details-card .section-overline { margin-bottom: 13px; }
+.company-details-card dl { display: grid; gap: 0; margin: 0; }
+.company-details-card dl > div { display: grid; grid-template-columns: 150px 1fr; gap: 15px; padding: 10px 0; border-top: 1px solid #e1e3df; }
+.company-details-card dt { display: flex; align-items: flex-start; gap: 7px; color: #59666d; font-size: .68rem; font-weight: 700; }
+.company-details-card dt svg { margin-top: 2px; color: var(--orange-dark); }
+.company-details-card dd { margin: 0; color: #3f4c54; font-size: .72rem; overflow-wrap: anywhere; }
+.company-details-card address { font-style: normal; }
+.company-details-card a { color: #734415; text-decoration: underline; text-underline-offset: 2px; }
+.company-details-whatsapp { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: #734415; font-size: .72rem; font-weight: 700; }
+.company-details-whatsapp:hover { color: var(--orange-dark); }
+.industry-row-heading { display: flex; align-items: flex-start; gap: 12px; }
+.industry-row-heading h2 { margin: 0 0 10px; }
+.industry-app-icon { flex: none; margin-top: 2px; color: var(--orange-dark); }
 .image-fallback { display: flex; min-height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #68757c; background: linear-gradient(135deg, #d9dbd5, #c4c8c5); font-size: .67rem; }
 
 /* Responsive refinements */
