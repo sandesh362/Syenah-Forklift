@@ -13,7 +13,7 @@ A responsive material-handling equipment and rental-services catalogue built wit
 
 ## Business content and contact configuration
 
-- `src/data/site.ts` — supplied business name, address, GSTIN and email; add a verified company mobile in international format only when available.
+- `src/data/site.ts` — supplied business identity, address, GSTIN and email, plus the company mobile confirmed by the business in international format.
 - `src/data/catalog.ts` — product taxonomy, service taxonomy, illustrative sample products and the eight application profiles.
 - `public/images/products/` — replaceable generated illustrations, not manufacturer photography.
 - Sample product models, specifications, images, service details and legal copy require business review; illustrative values are not verified engineering specifications.
@@ -21,7 +21,7 @@ A responsive material-handling equipment and rental-services catalogue built wit
 
 ## Enquiry handoff
 
-The forms validate entries in the browser and create a prefilled WhatsApp Click to Chat draft only when a valid company number is configured. The visitor must review the recipient and message and tap Send in WhatsApp. The website does not send or store form entries. With no verified mobile configured, the form reports that nothing was sent and directs visitors to the business email. Product and service information links remain inactive for WhatsApp until the same verified number is added; quote-form fallbacks remain available.
+Forms validate entries in the browser and open a prefilled WhatsApp Click to Chat draft to the configured company mobile. Product and service enquiry links include contextual information. The visitor must review the recipient and draft and tap Send in WhatsApp; the website does not send or store form entries. If the mobile number is removed or invalid, those links stay inactive and valid form entries are not sent; visitors are directed to the business email.
 
 ## Sitemap and deployment
 

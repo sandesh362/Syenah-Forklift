@@ -5,7 +5,7 @@ export const siteConfig = {
   description: 'Material-handling equipment, rental and service enquiries for business operations.',
   contact: {
     email: 'syenahinfo@gmail.com',
-    mobileNumber: '', // Add the verified company mobile in international format before enabling tel/WhatsApp actions.
+    mobileNumber: '+91 96043 52335', // Confirmed company mobile; keep in international format for tel/WhatsApp links.
     address: 'SR.No 144B/4, Flat No. 1, Ground Floor, Dande Building, Kalyani Garden, Near Kalyani School, Manjari BK, Haveli, Pune 412307, Maharashtra, India',
     gstin: '27EBWPD0707E1ZQ',
     serviceLocations: ['Service coverage locations to be confirmed'],
