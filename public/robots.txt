@@ -1,0 +1,6 @@
+# Crawling is allowed so search engines can observe the page-level noindex directives.
+# Indexing remains disabled until the production origin and business content are approved.
+User-agent: *
+Allow: /
+
+# An absolute Sitemap directive is added after the production origin and indexing gate are approved.
