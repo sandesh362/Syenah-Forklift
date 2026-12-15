@@ -2,6 +2,7 @@ import { ArrowUpRight, Check, ClipboardList, MessageCircle } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom';
 import { getService, productCategories, services } from '../data/catalog';
 import { usePageMeta } from '../lib/meta';
+import { getPageSeo } from '../lib/seo';
 import { buildQuickEnquiryMessage, createWhatsAppUrl } from '../lib/whatsapp';
 import { Breadcrumbs, ButtonLink, Eyebrow, SectionHeading, TextLink } from '../components/Primitives';
 import { SafeImage } from '../components/SafeImage';
@@ -10,12 +11,7 @@ import { NotFoundPage } from './NotFoundPage';
 export function ServiceDetailPage() {
   const { slug = '' } = useParams();
   const service = getService(slug);
-  usePageMeta(
-    service?.name ?? 'Service not found',
-    service ? `${service.shortDescription} Service scope and coverage are subject to confirmation.` : 'The requested service record could not be found.',
-    service ? `/services/${service.slug}` : undefined,
-    !service,
-  );
+  usePageMeta(getPageSeo(`/services/${slug}`));
   if (!service) return <NotFoundPage />;
   const relatedCategories = productCategories.filter((category) => service.relatedCategoryIds.includes(category.id));
   const relatedServices = services.filter((item) => item.id !== service.id && item.relatedCategoryIds.some((categoryId) => service.relatedCategoryIds.includes(categoryId))).slice(0, 3);

@@ -3,11 +3,12 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../data/site';
 import { usePageMeta } from '../lib/meta';
+import { getPageSeo } from '../lib/seo';
 import { normalizedMobileDigits } from '../lib/whatsapp';
 import { Eyebrow } from '../components/Primitives';
 
 function LegalLayout({ title, description, children, path }: { title: string; description: string; children: ReactNode; path: string }) {
-  usePageMeta(title, description, path);
+  usePageMeta(getPageSeo(path));
   return <><section className="legal-hero section-dark"><div className="container"><Eyebrow light>Starter document / requires legal review</Eyebrow><h1>{title}</h1><p>{description}</p><span>Last reviewed: not yet reviewed</span></div></section><article className="legal-content section-pad"><div className="container legal-content-inner">{children}<Link className="text-link legal-back-link" to="/contact"><ArrowUpRight size={15} aria-hidden="true" />Questions about this draft? Contact the business</Link></div></article></>;
 }
 

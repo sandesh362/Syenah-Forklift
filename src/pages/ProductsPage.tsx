@@ -3,6 +3,7 @@ import { ArrowUpRight, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-re
 import { Link, useSearchParams } from 'react-router-dom';
 import { productCategories, products } from '../data/catalog';
 import { usePageMeta } from '../lib/meta';
+import { getPageSeo } from '../lib/seo';
 import { PageIntro } from '../components/Primitives';
 import { ProductCard } from '../components/ProductCard';
 import { IllustrativeNotice } from '../components/Primitives';
@@ -13,7 +14,7 @@ export function ProductsPage() {
   const category = searchParams.get('category') ?? '';
   const powerSource = searchParams.get('power') ?? '';
   const sort = searchParams.get('sort') ?? 'featured';
-  usePageMeta('Products', 'Browse illustrative material-handling equipment categories and sample records. Technical values are not verified specifications.', '/products');
+  usePageMeta(getPageSeo('/products'));
 
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(searchParams);

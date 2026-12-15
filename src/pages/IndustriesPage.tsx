@@ -2,11 +2,12 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { applications, productCategories, services } from '../data/catalog';
 import { usePageMeta } from '../lib/meta';
+import { getPageSeo } from '../lib/seo';
 import { Eyebrow, PageIntro, SectionHeading } from '../components/Primitives';
 import { ApplicationIcon } from '../components/ApplicationIcon';
 
 export function IndustriesPage() {
-  usePageMeta('Industries & applications', 'Explore eight illustrative industry contexts and related material-handling equipment and service categories.', '/industries');
+  usePageMeta(getPageSeo('/industries'));
   return (
     <>
       <PageIntro eyebrow="Industry applications / 08 sectors" title="Designed around the work environment." copy="Material movement looks different from one operation to another. Explore these eight industry contexts to identify equipment, service and site questions worth discussing." note="These are illustrative planning contexts—not claims of customer results or confirmed industry specialization. Confirm environmental and safety requirements before selecting equipment." />

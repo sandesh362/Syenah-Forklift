@@ -4,11 +4,12 @@ import { productCategories, services } from '../data/catalog';
 import { siteConfig } from '../data/site';
 import { buildQuickEnquiryMessage, getTelHref } from '../lib/whatsapp';
 import { usePageMeta } from '../lib/meta';
+import { getPageSeo } from '../lib/seo';
 import { ButtonLink, Eyebrow, IllustrativeNotice, SectionHeading } from '../components/Primitives';
 import { WhatsAppLink } from '../components/WhatsAppLink';
 
 export function AboutPage() {
-  usePageMeta('About us', 'Company contact and business address for Syenah Equipment and Rental Services, with editable company story and capabilities sections.', '/about');
+  usePageMeta(getPageSeo('/about'));
   const mobileNumber = String(siteConfig.contact.mobileNumber).trim();
   const phoneHref = getTelHref(mobileNumber);
   const generalWhatsAppMessage = buildQuickEnquiryMessage({ subjectType: 'general', subject: 'General enquiry' });

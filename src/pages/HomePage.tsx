@@ -2,6 +2,7 @@ import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { applications, productCategories, products, services } from '../data/catalog';
 import { usePageMeta } from '../lib/meta';
+import { getPageSeo } from '../lib/seo';
 import { ButtonLink, Eyebrow, IllustrativeNotice, SectionHeading, TextLink } from '../components/Primitives';
 import { CategoryCard } from '../components/CategoryCard';
 import { ProductCard } from '../components/ProductCard';
@@ -9,7 +10,7 @@ import { SafeImage } from '../components/SafeImage';
 import { ApplicationIcon } from '../components/ApplicationIcon';
 
 export function HomePage() {
-  usePageMeta('Material Handling Equipment & Rental Services', 'Explore material-handling equipment, rental, service and application categories from Syenah Equipment and Rental Services.', '/');
+  usePageMeta(getPageSeo('/'));
   const featuredProducts = products.filter((product) => product.featured).slice(0, 3);
 
   return (

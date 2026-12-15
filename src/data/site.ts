@@ -1,7 +1,10 @@
 export const siteConfig = {
   brandName: 'Syenah Equipment and Rental Services',
-  logoLabel: 'SE',
-  tagline: 'Material handling equipment & rental services',
+  logo: {
+    full: '/images/brand/syenah-logo.png',
+    mark: '/icons/syenah-mark-512.png',
+    social: '/images/brand/syenah-og.jpg',
+  },
   description: 'Material-handling equipment, rental and service enquiries for business operations.',
   contact: {
     email: 'syenahinfo@gmail.com',
@@ -13,9 +16,9 @@ export const siteConfig = {
   },
   socialLinks: [] as Array<{ label: string; href: string }>,
   seo: {
-    defaultTitle: 'Syenah Equipment and Rental Services — Material Handling',
+    defaultTitle: 'Material Handling Equipment & Rental',
     defaultDescription:
-      'Explore material-handling equipment and service categories from Syenah Equipment and Rental Services. Sample technical records remain illustrative pending verification.',
+      'Explore material-handling equipment, rental, services and applications from Syenah. Sample technical information requires verification.',
     publicBaseUrl: '', // Configure only after the production domain is approved.
     indexingAllowed: false, // Enable only after technical content, legal copy, and launch details are approved.
   },

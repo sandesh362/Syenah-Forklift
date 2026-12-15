@@ -84,12 +84,10 @@ p { color: var(--muted); }
 /* Header and navigation */
 .site-header { position: sticky; top: 0; z-index: 100; height: 78px; color: var(--white); background: var(--graphite); border-bottom: 1px solid rgba(255, 255, 255, .1); }
 .header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 28px; }
-.brand-lockup { display: flex; align-items: center; gap: 11px; min-width: 212px; }
-.brand-mark { position: relative; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255, 255, 255, .42); color: #f3f1eb; font-family: var(--heading); font-size: .59rem; font-weight: 700; letter-spacing: .04em; }
-.brand-mark::before { position: absolute; top: -1px; right: 6px; left: 6px; height: 2px; background: var(--orange); content: ''; }
-.brand-name-block { display: flex; flex-direction: column; gap: 2px; line-height: 1; }
-.brand-name { color: var(--white); font-family: var(--heading); font-size: 1.04rem; font-weight: 700; letter-spacing: -.04em; }
-.brand-tagline { color: #aab4bb; font-size: .57rem; letter-spacing: .025em; }
+.brand-lockup { display: flex; width: 220px; min-width: 0; flex: 0 1 220px; align-items: center; }
+.brand-logo-frame { display: flex; width: 100%; min-height: 51px; align-items: center; justify-content: center; padding: 5px 8px; border: 1px solid rgba(255, 255, 255, .14); background: var(--warm); }
+.brand-logo { display: block; width: 100%; height: auto; object-fit: contain; }
+
 .desktop-nav { display: flex; height: 100%; align-items: center; justify-content: center; gap: clamp(14px, 1.75vw, 29px); }
 .nav-link { position: relative; display: inline-flex; height: 100%; align-items: center; gap: 6px; padding: 0 1px; border: 0; color: #d7dde1; background: transparent; font-size: .77rem; font-weight: 600; cursor: pointer; transition: color .18s ease; }
 .nav-link::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--orange); content: ''; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
@@ -582,7 +580,8 @@ select.form-control { padding-right: 34px; }
 .arrow-flip { transform: rotate(45deg); }
 .site-footer { color: #dce1e4; background: #10161c; }
 .footer-main { display: grid; grid-template-columns: 1fr .8fr 1.1fr; gap: 58px; padding-block: 57px 52px; }
-.footer-brand-lockup { min-width: 0; }
+.footer-brand-lockup { width: 262px; max-width: 100%; flex-basis: 262px; }
+.footer-brand-lockup .brand-logo-frame { min-height: 58px; padding: 6px 10px; }
 .footer-brand-copy { max-width: 340px; margin: 18px 0; color: #99a5ad; font-size: .69rem; }
 .footer-cta-link { display: inline-flex; align-items: center; gap: 7px; color: #f5a24d; font-size: .72rem; font-weight: 700; }
 .footer-navigation-column h2, .footer-contact-column h2 { margin: 4px 0 17px; color: #f0f2f3; font-family: var(--body); font-size: .69rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
@@ -616,8 +615,7 @@ select.form-control { padding-right: 34px; }
 @media (max-width: 1120px) {
   :root { --container: 1080px; }
   .desktop-nav { gap: 13px; }
-  .brand-lockup { min-width: 180px; }
-  .brand-tagline { font-size: .52rem; }
+  .brand-lockup { width: 198px; flex-basis: 198px; }
   .header-inner { gap: 16px; }
   .header-quote { padding: 0 11px; }
   .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -674,7 +672,8 @@ select.form-control { padding-right: 34px; }
   .section-pad { padding-block: 58px; }
   .section-pad-top { padding-top: 25px; }
   .site-header { height: 68px; }
-  .brand-mark { width: 32px; height: 32px; }
+  .brand-lockup { width: min(220px, calc(100vw - 104px)); flex-basis: min(220px, calc(100vw - 104px)); }
+  .brand-logo-frame { min-height: 47px; padding: 4px 7px; }
   .home-hero, .home-hero-inner { min-height: 640px; }
   .home-hero-image { left: 0; opacity: .86; }
   .home-hero-image img { object-position: 57% center; }
@@ -823,9 +822,7 @@ select.form-control { padding-right: 34px; }
 }
 @media (max-width: 390px) {
   .container { width: calc(100% - 28px); }
-  .brand-lockup { gap: 8px; }
-  .brand-name { font-size: .96rem; }
-  .brand-tagline { font-size: .49rem; }
+  .brand-logo-frame { padding-inline: 5px; }
   .mobile-navigation-content { padding-inline: 14px; }
   .home-hero-copy h1 { font-size: 2.95rem; }
   .hero-side-note { display: none; }

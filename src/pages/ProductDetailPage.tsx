@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, Check, Expand, MessageCircle, X } from 'lucide
 import { Link, useParams } from 'react-router-dom';
 import { getCategory, getProduct, products, services } from '../data/catalog';
 import { usePageMeta } from '../lib/meta';
+import { getPageSeo } from '../lib/seo';
 import { buildQuickEnquiryMessage, createWhatsAppUrl } from '../lib/whatsapp';
 import { Breadcrumbs, ButtonLink, Eyebrow, IllustrativeNotice, SectionHeading } from '../components/Primitives';
 import { ProductCard } from '../components/ProductCard';
@@ -22,12 +23,7 @@ export function ProductDetailPage() {
     if (!zoomOpen && dialog.open) dialog.close();
   }, [zoomOpen]);
 
-  usePageMeta(
-    product?.name ?? 'Product not found',
-    product ? `${product.shortDescription} Illustrative sample record; specifications require verification.` : 'The requested product record could not be found.',
-    product ? `/products/${product.slug}` : undefined,
-    !product,
-  );
+  usePageMeta(getPageSeo(`/products/${slug}`));
   if (!product) return <NotFoundPage />;
   const category = getCategory(product.categoryId);
   const relatedProducts = product.relatedProductIds.map((id) => products.find((item) => item.slug === id)).filter((item): item is NonNullable<typeof item> => Boolean(item));

@@ -1,16 +1,14 @@
 import { ArrowUpRight, FileCheck2, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../lib/meta';
+import { getPageSeo } from '../lib/seo';
 import { normalizedMobileDigits } from '../lib/whatsapp';
 import { ButtonLink, Eyebrow, PageIntro } from '../components/Primitives';
 import { EnquiryForm } from '../components/EnquiryForm';
 
 export function QuotePage() {
   const whatsappEnabled = Boolean(normalizedMobileDigits());
-  const description = whatsappEnabled
-    ? 'Describe product, rental, service or customized material-handling requirements and continue with a prefilled WhatsApp draft.'
-    : 'Describe product, rental, service or customized material-handling requirements. The company WhatsApp number is pending verification.';
-  usePageMeta('Request a quote', description, '/request-a-quote');
+  usePageMeta(getPageSeo('/request-a-quote'));
   return (
     <>
       <PageIntro eyebrow="Request a quote / enquiry" title="A better brief starts with the real conditions."

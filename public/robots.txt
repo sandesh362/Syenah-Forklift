@@ -1,5 +1,6 @@
-# Development placeholder: keep out of search results until company content is approved.
+# Crawling is allowed so search engines can observe the page-level noindex directives.
+# Indexing remains disabled until the production origin and business content are approved.
 User-agent: *
-Disallow: /
+Allow: /
 
-# Add a Sitemap: URL for the approved production domain after generating its sitemap.
+# An absolute Sitemap directive is added after the production origin and indexing gate are approved.

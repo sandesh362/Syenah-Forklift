@@ -14,8 +14,9 @@ export function Footer() {
       <div className="container footer-main">
         <div className="footer-brand-column">
           <Link className="brand-lockup footer-brand-lockup" to="/" aria-label={`${siteConfig.brandName} home`}>
-            <span className="brand-mark" aria-hidden="true">{siteConfig.logoLabel}</span>
-            <span className="brand-name-block"><span className="brand-name">{siteConfig.brandName}</span><span className="brand-tagline">{siteConfig.tagline}</span></span>
+            <span className="brand-logo-frame">
+              <img className="brand-logo" src={siteConfig.logo.full} alt="" width="1480" height="293" />
+            </span>
           </Link>
           <p className="footer-brand-copy">Material-handling equipment and rental enquiries for business operations. Sample product specifications on this site are illustrative and require confirmation.</p>
           <Link className="footer-cta-link" to="/request-a-quote">Start a conversation<ArrowUpRight size={16} aria-hidden="true" /></Link>

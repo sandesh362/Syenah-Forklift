@@ -2,11 +2,12 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { services } from '../data/catalog';
 import { usePageMeta } from '../lib/meta';
+import { getPageSeo } from '../lib/seo';
 import { PageIntro, ButtonLink, SectionHeading } from '../components/Primitives';
 import { ServiceCard } from '../components/ServiceCard';
 
 export function ServicesPage() {
-  usePageMeta('Services', 'Explore illustrative material-handling equipment rental, parts, maintenance, installation and customized service enquiry categories.', '/services');
+  usePageMeta(getPageSeo('/services'));
   return (
     <>
       <PageIntro eyebrow="Service capability / 02" title="Support that considers the whole operation." copy="From a single repair question to a wider equipment or systems discussion, start with the need and build a clear scope together." note="Service scope, availability and coverage depend on the actual business, location and agreed terms. This page is a replaceable content template." />

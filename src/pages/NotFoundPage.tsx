@@ -1,9 +1,10 @@
 import { ArrowLeft, Compass } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../lib/meta';
+import { getPageSeo } from '../lib/seo';
 
 export function NotFoundPage() {
-  usePageMeta('Page not found', 'The page you are looking for could not be found.', undefined, true);
+  usePageMeta(getPageSeo('/404'));
   return (
     <section className="not-found-page">
       <div className="container not-found-inner">

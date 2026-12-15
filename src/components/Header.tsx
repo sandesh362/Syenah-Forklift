@@ -39,10 +39,8 @@ export function Header() {
     <header className="site-header" ref={rootRef}>
       <div className="header-inner container">
         <Link className="brand-lockup" to="/" aria-label={`${siteConfig.brandName} home`}>
-          <span className="brand-mark" aria-hidden="true">{siteConfig.logoLabel}</span>
-          <span className="brand-name-block">
-            <span className="brand-name">{siteConfig.brandName}</span>
-            <span className="brand-tagline">{siteConfig.tagline}</span>
+          <span className="brand-logo-frame">
+            <img className="brand-logo" src={siteConfig.logo.full} alt="" width="1480" height="293" />
           </span>
         </Link>
 

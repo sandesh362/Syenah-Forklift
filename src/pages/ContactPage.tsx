@@ -2,6 +2,7 @@ import { ArrowUpRight, Clock3, FileText, Mail, MapPin, Phone } from 'lucide-reac
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../data/site';
 import { usePageMeta } from '../lib/meta';
+import { getPageSeo } from '../lib/seo';
 import { getTelHref, buildQuickEnquiryMessage } from '../lib/whatsapp';
 import { ButtonLink, Eyebrow, PageIntro } from '../components/Primitives';
 import { EnquiryForm } from '../components/EnquiryForm';
@@ -11,13 +12,10 @@ export function ContactPage() {
   const mobileNumber = String(siteConfig.contact.mobileNumber).trim();
   const phoneHref = getTelHref(mobileNumber);
   const generalWhatsAppMessage = buildQuickEnquiryMessage({ subjectType: 'general', subject: 'General enquiry' });
-  const contactDescription = phoneHref
-    ? 'Contact Syenah Equipment and Rental Services by email or mobile. Forms open a prefilled WhatsApp draft for you to review and send.'
-    : 'Business address, email and GSTIN for Syenah Equipment and Rental Services. The mobile number is pending verification.';
   const introCopy = phoneHref
     ? 'Contact Syenah Equipment and Rental Services by email or mobile. Forms prepare a WhatsApp draft for you to review and send.'
     : 'Contact Syenah Equipment and Rental Services by email. Mobile and WhatsApp contact details will be enabled after the verified company number is supplied.';
-  usePageMeta('Contact', contactDescription, '/contact');
+  usePageMeta(getPageSeo('/contact'));
 
   return (
     <>
