@@ -11,7 +11,7 @@ export function ProductCard({ product }: { product: Product }) {
   const whatsappUrl = createWhatsAppUrl(buildQuickEnquiryMessage({ subjectType: 'product', subject: product.name, category: category?.name, model: product.model }));
   return (
     <article className="product-card">
-      <Link className="product-card-image" to={`/products/${product.slug}`} aria-label={`View ${product.name}`}>
+      <Link className={`product-card-image${product.categoryId === 'articulated-forklift-trucks' ? ' articulated-forklift-image' : ''}`} to={`/products/${product.slug}`} aria-label={`View ${product.name}`}>
         <SafeImage src={product.images[0]?.src ?? category?.image ?? ''} alt={product.images[0]?.alt ?? category?.imageAlt ?? product.name} />
         <span className="image-index">{product.isIllustrative ? 'SAMPLE RECORD' : 'EQUIPMENT'}</span>
         <span className="image-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>

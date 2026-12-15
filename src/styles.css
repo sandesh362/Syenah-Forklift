@@ -84,9 +84,10 @@ p { color: var(--muted); }
 /* Header and navigation */
 .site-header { position: sticky; top: 0; z-index: 100; height: 78px; color: var(--white); background: var(--graphite); border-bottom: 1px solid rgba(255, 255, 255, .1); }
 .header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 28px; }
-.brand-lockup { display: flex; width: 220px; min-width: 0; flex: 0 1 220px; align-items: center; }
-.brand-logo-frame { display: flex; width: 100%; min-height: 51px; align-items: center; justify-content: center; padding: 5px 8px; border: 1px solid rgba(255, 255, 255, .14); background: var(--warm); }
-.brand-logo { display: block; width: 100%; height: auto; object-fit: contain; }
+.brand-lockup { display: flex; width: 232px; min-width: 0; flex: 0 1 232px; align-items: center; }
+.brand-logo-frame { position: relative; display: flex; width: 100%; height: 54px; align-items: center; justify-content: center; padding: 5px 0; }
+.brand-logo-frame::after { position: absolute; inset: 5px 0; background: linear-gradient(100deg, #f28c28 0%, #ffab4d 27%, #fff4e7 55%, #ffffff 78%); content: ''; -webkit-mask: url('/images/brand/syenah-logo.png') center / contain no-repeat; mask: url('/images/brand/syenah-logo.png') center / contain no-repeat; }
+.brand-logo { width: 100%; height: 100%; visibility: hidden; }
 
 .desktop-nav { display: flex; height: 100%; align-items: center; justify-content: center; gap: clamp(14px, 1.75vw, 29px); }
 .nav-link { position: relative; display: inline-flex; height: 100%; align-items: center; gap: 6px; padding: 0 1px; border: 0; color: #d7dde1; background: transparent; font-size: .77rem; font-weight: 600; cursor: pointer; transition: color .18s ease; }
@@ -273,6 +274,10 @@ p { color: var(--muted); }
 .product-gallery-column { min-width: 0; }
 .product-detail-image-wrap { position: relative; aspect-ratio: 1.3; overflow: hidden; background: #d1d3ce; }
 .product-detail-image-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.articulated-forklift-image { background: #fff; }
+.articulated-forklift-image img { object-fit: contain; transform: none; }
+.category-card:hover .articulated-forklift-image img { transform: none; }
+.product-card:hover .articulated-forklift-image img { transform: none; }
 .product-image-badge, .image-caption { position: absolute; bottom: 12px; left: 12px; padding: 6px 8px; color: var(--white); background: rgba(13,18,24,.76); font-size: .54rem; font-weight: 700; letter-spacing: .1em; }
 .image-expand-button { position: absolute; top: 12px; right: 12px; display: inline-flex; min-height: 36px; align-items: center; gap: 7px; padding: 0 10px; border: 1px solid rgba(255,255,255,.46); color: var(--white); background: rgba(13,18,24,.65); font-size: .65rem; cursor: pointer; }
 .image-expand-button:hover { border-color: var(--orange); background: var(--deep); }
@@ -580,8 +585,9 @@ select.form-control { padding-right: 34px; }
 .arrow-flip { transform: rotate(45deg); }
 .site-footer { color: #dce1e4; background: #10161c; }
 .footer-main { display: grid; grid-template-columns: 1fr .8fr 1.1fr; gap: 58px; padding-block: 57px 52px; }
-.footer-brand-lockup { width: 262px; max-width: 100%; flex-basis: 262px; }
-.footer-brand-lockup .brand-logo-frame { min-height: 58px; padding: 6px 10px; }
+.footer-brand-lockup { width: 270px; max-width: 100%; flex-basis: 270px; }
+.footer-brand-lockup .brand-logo-frame { height: 64px; padding: 6px 0; }
+.footer-brand-lockup .brand-logo-frame::after { inset: 6px 0; }
 .footer-brand-copy { max-width: 340px; margin: 18px 0; color: #99a5ad; font-size: .69rem; }
 .footer-cta-link { display: inline-flex; align-items: center; gap: 7px; color: #f5a24d; font-size: .72rem; font-weight: 700; }
 .footer-navigation-column h2, .footer-contact-column h2 { margin: 4px 0 17px; color: #f0f2f3; font-family: var(--body); font-size: .69rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
@@ -615,7 +621,7 @@ select.form-control { padding-right: 34px; }
 @media (max-width: 1120px) {
   :root { --container: 1080px; }
   .desktop-nav { gap: 13px; }
-  .brand-lockup { width: 198px; flex-basis: 198px; }
+  .brand-lockup { width: 205px; flex-basis: 205px; }
   .header-inner { gap: 16px; }
   .header-quote { padding: 0 11px; }
   .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -672,8 +678,9 @@ select.form-control { padding-right: 34px; }
   .section-pad { padding-block: 58px; }
   .section-pad-top { padding-top: 25px; }
   .site-header { height: 68px; }
-  .brand-lockup { width: min(220px, calc(100vw - 104px)); flex-basis: min(220px, calc(100vw - 104px)); }
-  .brand-logo-frame { min-height: 47px; padding: 4px 7px; }
+  .brand-lockup { width: min(210px, calc(100vw - 104px)); flex-basis: min(210px, calc(100vw - 104px)); }
+  .brand-logo-frame { height: 48px; padding: 4px 0; }
+  .brand-logo-frame::after { inset: 4px 0; }
   .home-hero, .home-hero-inner { min-height: 640px; }
   .home-hero-image { left: 0; opacity: .86; }
   .home-hero-image img { object-position: 57% center; }
@@ -822,7 +829,7 @@ select.form-control { padding-right: 34px; }
 }
 @media (max-width: 390px) {
   .container { width: calc(100% - 28px); }
-  .brand-logo-frame { padding-inline: 5px; }
+  .brand-logo-frame { padding-inline: 0; }
   .mobile-navigation-content { padding-inline: 14px; }
   .home-hero-copy h1 { font-size: 2.95rem; }
   .hero-side-note { display: none; }

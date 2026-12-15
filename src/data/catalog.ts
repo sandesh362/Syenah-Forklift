@@ -41,7 +41,7 @@ export const productCategories: ProductCategory[] = [
     id: 'articulated-forklift-trucks', slug: 'articulated-forklift-trucks', name: 'Articulated Forklift Trucks',
     description: 'Specialized forklifts for maneuvering in constrained warehouse spaces.',
     image: '/images/products/articulated-forklift-trucks.jpg',
-    imageAlt: 'Articulated forklift navigating a narrow warehouse aisle',
+    imageAlt: 'Orange and charcoal articulated forklift truck on a white studio background',
   },
   {
     id: 'conveyor-systems', slug: 'conveyor-systems', name: 'Conveyor Systems',
@@ -177,7 +177,7 @@ export const products: Product[] = [
     categoryId: 'articulated-forklift-trucks', model: 'Illustrative AFT-15',
     shortDescription: 'A placeholder for articulated forklift applications in constrained spaces.',
     description: 'This illustrative articulated-truck record is intended as a starting point for discussion. Turning geometry, truck dimensions, load stability, rack layout and travel routes should be checked at the site.',
-    images: [{ src: '/images/products/articulated-forklift-trucks.jpg', alt: 'Illustrative articulated forklift moving within a narrow warehouse aisle' }],
+    images: [{ src: '/images/products/articulated-forklift-trucks.jpg', alt: 'Illustrative orange and charcoal articulated forklift truck on a white studio background' }],
     specifications: [
       { label: 'Rated load capacity', value: '1,500 kg (illustrative)' },
       { label: 'Maximum lifting height', value: '6,000 mm (illustrative)' },

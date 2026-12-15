@@ -37,7 +37,7 @@ export function ProductDetailPage() {
       <section className="product-detail-hero section-pad-top">
         <div className="container product-detail-grid">
           <div className="product-gallery-column">
-            <div className="product-detail-image-wrap">
+            <div className={`product-detail-image-wrap${product.categoryId === 'articulated-forklift-trucks' ? ' articulated-forklift-image' : ''}`}>
               <SafeImage src={product.images[0]?.src ?? category?.image ?? ''} alt={product.images[0]?.alt ?? product.name} loading="eager" fetchPriority="high" />
               <span className="product-image-badge">SAMPLE IMAGE / NOT A MANUFACTURER PHOTO</span>
               <button className="image-expand-button" type="button" onClick={() => setZoomOpen(true)} aria-label="Open product image in an enlarged view"><Expand size={17} aria-hidden="true" /> Expand image</button>
