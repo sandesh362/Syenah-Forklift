@@ -525,6 +525,7 @@ select.form-control { padding-right: 34px; }
 .consent-error { margin-top: 6px; }
 .form-privacy-note { margin: 9px 0 0 27px; color: #657178; font-size: .6rem; line-height: 1.45; }
 .form-submit-row { display: flex; align-items: center; gap: 17px; margin-top: 20px; }
+.form-submit-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .form-submit-button { min-width: 190px; min-height: 48px; }
 .form-submit-button:disabled { cursor: wait; opacity: .75; }
 .form-submit-row > span { color: #657178; font-size: .62rem; }
@@ -808,6 +809,7 @@ select.form-control { padding-right: 34px; }
   .form-section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
   .form-section-heading p { text-align: left; }
   .form-submit-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .form-submit-actions { width: 100%; flex-direction: column; }
   .form-submit-button { width: 100%; }
   .form-privacy-note { margin-left: 0; }
   .contact-help-inner { align-items: flex-start; flex-direction: column; }

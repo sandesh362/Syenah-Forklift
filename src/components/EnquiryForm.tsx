@@ -4,6 +4,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { productCategories, services } from '../data/catalog';
 import { siteConfig } from '../data/site';
 import type { EnquiryPayload, EnquiryType } from '../lib/enquiry';
+import { submitEnquiry } from '../lib/formspree';
 import { buildEnquiryMessage, createWhatsAppUrl, normalizedMobileDigits } from '../lib/whatsapp';
 
 interface FormState {
@@ -79,7 +80,8 @@ export function EnquiryForm({ mode = 'quote' }: { mode?: 'quote' | 'contact' }) 
   const allowedType = enquiryTypes.some((item) => item.value === requestedType) ? requestedType as EnquiryType : mode === 'contact' ? 'general' : 'product';
   const [values, setValues] = useState<FormState>(() => initialForm(allowedType, searchParams.get('category') ?? '', searchParams.get('model') ?? ''));
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [status, setStatus] = useState<{ type: 'handoff' | 'error' | 'not-configured'; message: string } | null>(null);
+  const [status, setStatus] = useState<{ type: 'success' | 'handoff' | 'error' | 'not-configured'; message: string } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const isRental = mode === 'quote' && values.type === 'rental';
   const isProduct = mode === 'quote' && values.type === 'product';
   const whatsappEnabled = Boolean(normalizedMobileDigits());
@@ -96,18 +98,17 @@ export function EnquiryForm({ mode = 'quote' }: { mode?: 'quote' | 'contact' }) 
     setStatus(null);
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const getValidatedPayload = (): EnquiryPayload | null => {
     setStatus(null);
     if (values.website.trim()) {
       setStatus({ type: 'error', message: 'The form could not be processed. Please review your details and try again.' });
-      return;
+      return null;
     }
     const nextErrors = validate(values, mode);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-      return;
+      return null;
     }
     const payload: EnquiryPayload = {
       type: values.type, fullName: values.fullName.trim(), businessEmail: values.businessEmail.trim(), phone: values.phone.trim(),
@@ -117,6 +118,14 @@ export function EnquiryForm({ mode = 'quote' }: { mode?: 'quote' | 'contact' }) 
       liftingHeight: values.liftingHeight.trim() || undefined, timeframe: values.timeframe || undefined,
       requirements: values.requirements.trim(), consent: values.consent, sourcePath: location.pathname,
     };
+    return payload;
+  };
+
+  const handleWhatsAppSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+    const payload = getValidatedPayload();
+    if (!payload) return;
     const whatsappUrl = createWhatsAppUrl(buildEnquiryMessage(payload));
     if (!whatsappUrl) {
       setStatus({ type: 'not-configured', message: `The company mobile number has not been configured. Your details were not sent. Please email ${siteConfig.contact.email} or contact the business directly.` });
@@ -126,11 +135,28 @@ export function EnquiryForm({ mode = 'quote' }: { mode?: 'quote' | 'contact' }) 
     window.location.assign(whatsappUrl);
   };
 
-  const statusClass = status?.type === 'handoff' ? 'form-status-handoff' : status?.type === 'not-configured' ? 'form-status-not-configured' : 'form-status-error';
+  const handleEmailSubmit = async () => {
+    if (isSubmitting) return;
+    const payload = getValidatedPayload();
+    if (!payload) return;
+    setIsSubmitting(true);
+    try {
+      await submitEnquiry(payload);
+      setStatus({ type: 'success', message: 'Thank you! Your enquiry has been submitted successfully. Our team will contact you soon.' });
+      setValues(initialForm(allowedType, searchParams.get('category') ?? '', searchParams.get('model') ?? ''));
+      setErrors({});
+    } catch (error) {
+      setStatus({ type: 'error', message: error instanceof Error ? error.message : 'We could not submit your enquiry. Please try again.' });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const statusClass = status?.type === 'success' ? 'form-status-success' : status?.type === 'handoff' ? 'form-status-handoff' : status?.type === 'not-configured' ? 'form-status-not-configured' : 'form-status-error';
   const categoriesAndServices = <><optgroup label="Product categories">{productCategories.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</optgroup><optgroup label="Service categories">{services.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</optgroup></>;
 
   return (
-    <form ref={formRef} className={`enquiry-form ${mode === 'contact' ? 'contact-form' : 'quote-form'}`} onSubmit={handleSubmit} noValidate>
+    <form ref={formRef} className={`enquiry-form ${mode === 'contact' ? 'contact-form' : 'quote-form'}`} onSubmit={handleWhatsAppSubmit} noValidate>
       {mode === 'quote' && <div className="form-section-heading"><span>01 / Contact information</span><p>Tell us who to contact about the requirement.</p></div>}
       <div className="form-grid">
         <Field id="fullName" label="Full name" required error={errors.fullName}><TextInput id="fullName" name="name" autoComplete="name" required value={values.fullName} error={errors.fullName} onChange={(event) => setValue('fullName', event.target.value)} placeholder="Your name" /></Field>
@@ -158,12 +184,12 @@ export function EnquiryForm({ mode = 'quote' }: { mode?: 'quote' | 'contact' }) 
       <Field id="requirements" label={mode === 'contact' ? 'Message' : 'Requirements and operating conditions'} required error={errors.requirements} hint="Avoid including sensitive personal or operational information."><textarea id="requirements" name="message" className="form-control form-textarea" required value={values.requirements} aria-invalid={Boolean(errors.requirements)} aria-describedby={errors.requirements ? 'requirements-error' : 'requirements-hint'} onChange={(event) => setValue('requirements', event.target.value)} placeholder={mode === 'contact' ? 'How can we help?' : 'What are you moving, where does it operate, and what should the equipment or service support?'} rows={5} /></Field>
 
       <div className="hp-field" aria-hidden="true"><label htmlFor="website">Leave this field blank</label><input id="website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={(event) => setValue('website', event.target.value)} /></div>
-      <div className="form-consent-row"><input id="consent" name="consent" type="checkbox" checked={values.consent} aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? 'consent-error' : undefined} onChange={(event) => setValue('consent', event.target.checked)} /><label htmlFor="consent">I have read the <Link to="/privacy-policy">privacy notice</Link> and consent to these details being included in a WhatsApp draft to respond to my enquiry. <span className="required-mark" aria-hidden="true">*</span></label></div>
+      <div className="form-consent-row"><input id="consent" name="consent" type="checkbox" checked={values.consent} aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? 'consent-error' : undefined} onChange={(event) => setValue('consent', event.target.checked)} /><label htmlFor="consent">I have read the <Link to="/privacy-policy">privacy notice</Link> and consent to sending these details to Syenah by email. Continue to WhatsApp opens a prefilled message that I must review and send separately. <span className="required-mark" aria-hidden="true">*</span></label></div>
       {errors.consent && <span className="field-error consent-error" id="consent-error"><AlertCircle size={13} aria-hidden="true" />{errors.consent}</span>}
-      <p className="form-privacy-note">{whatsappEnabled ? 'Submitting opens a prefilled WhatsApp draft; your message is delivered only if you tap Send there.' : 'A verified company mobile number is not configured, so no message is sent or stored. The business email is available on the Contact page.'} The privacy page is a starter template and has not been legally reviewed. Do not include sensitive information.</p>
+      <p className="form-privacy-note">Submit sends your enquiry to Syenah by email. {whatsappEnabled ? 'Continue to WhatsApp opens a prefilled draft; it is delivered only if you tap Send in WhatsApp.' : 'A verified company mobile number is not configured, so WhatsApp handoff is unavailable.'} The privacy page is a starter template and has not been legally reviewed. Do not include sensitive information.</p>
 
-      {status && <div className={`form-status ${statusClass}`} role={status.type === 'error' ? 'alert' : 'status'} aria-live={status.type === 'error' ? 'assertive' : 'polite'}>{status.type === 'handoff' ? <CheckCircle2 size={19} aria-hidden="true" /> : <AlertCircle size={19} aria-hidden="true" />}<p>{status.message}</p></div>}
-      <div className="form-submit-row"><button className="button button-primary form-submit-button" type="submit"><span>{whatsappEnabled ? 'Continue to WhatsApp' : 'Prepare enquiry'}</span><Send size={16} aria-hidden="true" /></button><span>Required fields are marked <strong>*</strong>. {whatsappEnabled ? 'WhatsApp sends only after you tap Send.' : 'Your details are not sent while the company number is unconfigured.'}</span></div>
+      {status && <div className={`form-status ${statusClass}`} role={status.type === 'error' ? 'alert' : 'status'} aria-live={status.type === 'error' ? 'assertive' : 'polite'}>{status.type === 'success' || status.type === 'handoff' ? <CheckCircle2 size={19} aria-hidden="true" /> : <AlertCircle size={19} aria-hidden="true" />}<p>{status.message}</p></div>}
+      <div className="form-submit-row"><div className="form-submit-actions"><button className="button button-primary form-submit-button" type="button" onClick={handleEmailSubmit} disabled={isSubmitting}><span>{isSubmitting ? 'Submitting…' : 'Submit'}</span><Send size={16} aria-hidden="true" /></button><button className="button button-secondary form-submit-button" type="submit" disabled={isSubmitting}><span>{whatsappEnabled ? 'Continue to WhatsApp' : 'Prepare enquiry'}</span><Send size={16} aria-hidden="true" /></button></div><span>Required fields are marked <strong>*</strong>. Submit sends your enquiry by email. {whatsappEnabled ? 'WhatsApp sends only after you tap Send.' : 'WhatsApp is unavailable while the company number is unconfigured.'}</span></div>
     </form>
   );
 }

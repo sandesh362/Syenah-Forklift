@@ -13,7 +13,7 @@ export function ContactPage() {
   const phoneHref = getTelHref(mobileNumber);
   const generalWhatsAppMessage = buildQuickEnquiryMessage({ subjectType: 'general', subject: 'General enquiry' });
   const introCopy = phoneHref
-    ? 'Contact Syenah Equipment and Rental Services by email or mobile. Forms prepare a WhatsApp draft for you to review and send.'
+    ? 'Contact Syenah Equipment and Rental Services by email or mobile. Submit an enquiry by email, or open a WhatsApp draft to review and send separately.'
     : 'Contact Syenah Equipment and Rental Services by email. Mobile and WhatsApp contact details will be enabled after the verified company number is supplied.';
   usePageMeta(getPageSeo('/contact'));
 
@@ -36,7 +36,7 @@ export function ContactPage() {
             <p className="map-placeholder-note">The business address is listed above. An embedded map is omitted until a map provider is selected.</p>
             <div className="contact-quick-links"><Link to="/products">Browse products<ArrowUpRight size={14} aria-hidden="true" /></Link><Link to="/services">Explore services<ArrowUpRight size={14} aria-hidden="true" /></Link><WhatsAppLink message={generalWhatsAppMessage} label="WhatsApp us" className="contact-whatsapp-link" /></div>
           </div>
-          <div className="contact-form-panel"><div className="form-panel-heading"><span className="section-overline">General enquiry / validated form</span><h2>Prepare a message</h2><p>{phoneHref ? 'Complete the fields, then review and send your message in WhatsApp.' : 'Complete the fields to prepare an enquiry. Your details are not sent until a verified company mobile number is configured.'}</p></div><EnquiryForm mode="contact" /></div>
+          <div className="contact-form-panel"><div className="form-panel-heading"><span className="section-overline">General enquiry / validated form</span><h2>Prepare a message</h2><p>{phoneHref ? 'Complete the fields, then submit your enquiry by email or open a WhatsApp draft to review and send.' : 'Complete the fields, then submit your enquiry by email. WhatsApp becomes available when a verified company mobile number is configured.'}</p></div><EnquiryForm mode="contact" /></div>
         </div>
       </section>
       <section className="contact-help-strip section-light"><div className="container contact-help-inner"><div><span className="section-overline">Need a product or service quote?</span><h2>Use the dedicated requirements form.</h2></div><ButtonLink to="/request-a-quote">Request a quote</ButtonLink></div></section>

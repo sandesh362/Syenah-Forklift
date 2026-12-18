@@ -24,7 +24,9 @@ A responsive material-handling equipment and rental-services catalogue built wit
 
 ## Enquiry handoff
 
-Forms validate entries in the browser and open a prefilled WhatsApp Click to Chat draft to the configured company mobile. Product and service enquiry links include contextual information. The visitor must review the recipient and draft and tap Send in WhatsApp; the website does not send or store form entries. If the mobile number is removed or invalid, those links stay inactive and valid form entries are not sent; visitors are directed to the business email.
+Forms validate entries in the browser. **Submit** sends a JSON enquiry to the Formspree endpoint configured in `VITE_FORMSPREE_ENDPOINT`; Formspree must be configured with the verified `syenahinfo@gmail.com` recipient. **Continue to WhatsApp** independently opens a prefilled Click to Chat draft to the configured company mobile; the visitor must review the recipient and tap Send in WhatsApp. The website does not persist form entries.
+
+Set `VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/maejdprl` in each applicable Vercel environment (Production, Preview, and Development as needed), then redeploy. The endpoint is public, but the recipient is controlled and verified in Formspree rather than accepted from browser input. If the variable is missing or invalid, the form presents a retryable configuration error.
 
 ## SEO and deployment readiness
 
@@ -45,4 +47,4 @@ After the business approves the exact production origin, company content, techni
    The generator rejects placeholders, non-HTTPS URLs, paths, and origins that do not match `siteConfig.seo.publicBaseUrl`. It excludes noindex routes. Add the resulting absolute sitemap URL to `public/robots.txt` only after the origin is confirmed.
 4. Build and verify with `npm run build` and `npm run check:seo`, then deploy the full `dist/` directory. The host must serve each generated route document (or provide an equivalent route fallback) and use `dist/404.html` for missing paths where supported.
 
-No sitemap is generated until these approvals and configuration are in place. No backend, map, CRM, email or third-party form integration is configured.
+No sitemap is generated until these approvals and configuration are in place. No backend, map or CRM integration is configured.
